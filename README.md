@@ -21,7 +21,7 @@ Download this repository (green **Code** button → **Download ZIP**) and unzip 
 
 ## Use
 
-Nightman starts on Google Docs and Sheets. To use it on Google Slides and other websites, turn on **All websites** in its menu (or on the welcome page). Chrome then asks for permission. You can also allow it one site at a time.
+Nightman starts on Google Docs and Sheets. For Google Slides, turn on **Google Slides** in its menu. To use it on other websites, turn on **All websites** in its menu (or on the welcome page). Chrome then asks for permission. You can also allow it one site at a time.
 
 Click the Nightman icon:
 
