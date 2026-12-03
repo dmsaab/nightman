@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Nightman</title>
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon128.png" alt="" width="72" height="72">
+    <div>
+      <h1>Nightman is on</h1>
+      <p class="lead">Dark mode is now on for Google Docs and Sheets. Open a document to see it.</p>
+    </div>
+  </header>
+
+  <section class="card" id="webCard">
+    <h2>Dark mode on every other website too?</h2>
+    <p>Nightman uses a site's own dark theme when it has one, and builds a dark version when it doesn't. Photos and brand colours stay true.</p>
+    <p class="small">Chrome will ask to let Nightman "read and change" site data. Nightman only uses that to restyle pages. It never reads, saves or sends what's on them.</p>
+    <button type="button" id="allowAll">Turn on for all websites</button>
+    <p class="done" id="allowedAll" hidden>Done. Nightman is on for all websites. Tabs that were already open update when you reload them.</p>
+    <p class="small" id="notNow">Not now? You can turn it on later in the Nightman menu, for all sites or one site at a time.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Pin it</h2>
+      <p>Click the puzzle-piece icon in Chrome's toolbar, then the pin next to Nightman. Its menu lets you turn dark mode off for any site and pick how dark it is.</p>
+    </div>
+    <div class="card">
+      <h2>Shortcut</h2>
+      <p><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>D</kbd> on Mac) turns dark mode on or off for the site you're on.</p>
+    </div>
+    <div class="card">
+      <h2>Private</h2>
+      <p>No account, no tracking, no ads. Your settings stay in Chrome.</p>
+    </div>
+  </section>
+
+  <p class="links"><a href="#" id="feedback" hidden>Found a site that looks wrong? Tell me</a> <a href="#" id="privacy" hidden>Privacy policy</a></p>
+</main>
+<script src="config.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

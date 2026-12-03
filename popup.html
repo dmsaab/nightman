@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nightman</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <h1>Nightman</h1>
+    <label class="switch big" title="Turn dark mode on or off everywhere">
+      <input type="checkbox" id="enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <main id="settings">
+    <section class="site" id="site">
+      <label class="row">
+        <span>
+          <span class="site-name" id="siteName">This site</span>
+          <small id="siteStatus"></small>
+        </span>
+        <span class="switch"><input type="checkbox" id="siteToggle"><span></span></span>
+      </label>
+      <button type="button" class="link" id="siteAllow" hidden>Allow Nightman on this site</button>
+      <button type="button" class="link" id="siteReset" hidden>Reset to automatic</button>
+      <p class="hint" id="reloadHint" hidden>Reload this tab to update pictures inside the document.</p>
+    </section>
+
+    <section>
+      <h2>Apply to</h2>
+      <label class="row">
+        <span>All websites
+          <small id="webHint" hidden>Chrome will ask you to allow this</small>
+        </span>
+        <span class="switch"><input type="checkbox" id="web"><span></span></span>
+      </label>
+      <label class="row">Google Docs
+        <span class="switch"><input type="checkbox" id="docs"><span></span></span>
+      </label>
+      <label class="row">Google Sheets
+        <span class="switch"><input type="checkbox" id="sheets"><span></span></span>
+      </label>
+      <label class="row">Google Slides
+        <span class="switch"><input type="checkbox" id="slides"><span></span></span>
+      </label>
+    </section>
+
+    <section>
+      <h2>Darkness</h2>
+      <div class="themes" role="radiogroup">
+        <label class="theme">
+          <input type="radio" name="theme" value="black">
+          <span class="swatch" style="--bg:#000;--fg:#fff"></span>
+          Black
+        </label>
+        <label class="theme">
+          <input type="radio" name="theme" value="soft">
+          <span class="swatch" style="--bg:#0f0f0f;--fg:#f0f0f0"></span>
+          Soft
+        </label>
+        <label class="theme">
+          <input type="radio" name="theme" value="dim">
+          <span class="swatch" style="--bg:#1c1c1c;--fg:#fcfcfc"></span>
+          Dim
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <label class="row">
+        <span>Use a site's own dark theme
+          <small>When a site has one, Nightman switches it on</small>
+        </span>
+        <span class="switch"><input type="checkbox" id="nativeDark"><span></span></span>
+      </label>
+      <label class="row">
+        <span>Skip sites that are already dark
+          <small>Leaves sites with their own dark theme alone</small>
+        </span>
+        <span class="switch"><input type="checkbox" id="skipDarkSites"><span></span></span>
+      </label>
+      <label class="row">
+        <span>Keep images in true colour
+          <small>Photos and videos aren't inverted, just dimmed a little</small>
+        </span>
+        <span class="switch"><input type="checkbox" id="trueColorImages"><span></span></span>
+      </label>
+    </section>
+  </main>
+
+  <footer>
+    <span id="shortcut"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> turns dark mode on or off for this site</span>
+    <a href="#" id="feedback" hidden>Report a problem</a>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
