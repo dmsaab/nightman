@@ -15,6 +15,8 @@ const STATUS = {
 };
 
 let tabUrl = null;
+let tabId = null;
+let running = true;   // the page has Nightman's script (checked by asking it)
 let settings = NM.DEFAULTS;
 let siteModes = {};
 let webAll = false;   // allowed on all websites
@@ -33,7 +35,20 @@ async function load() {
   siteModes = l.siteModes || {};
   webAll = all;
   siteAllowed = site;
+  running = await ping();
   render();
+}
+
+// Pages that were open before Nightman was installed or allowed may not
+// have its script yet.
+async function ping() {
+  if (tabId === null || !tabUrl) return true;
+  try {
+    const r = await chrome.tabs.sendMessage(tabId, { t: "ping" }, { frameId: 0 });
+    return !!r;
+  } catch {
+    return false;
+  }
 }
 
 function render() {
@@ -51,6 +66,7 @@ function render() {
 function renderSite() {
   const toggle = $("siteToggle");
   $("siteAllow").hidden = true;
+  $("siteReload").hidden = true;
   if (!tabUrl) {
     $("siteName").textContent = "This page";
     $("siteStatus").textContent = STATUS.unsupported;
@@ -70,6 +86,16 @@ function renderSite() {
     return;
   }
   const d = NM.decide(settings, tabUrl, siteModes);
+  $("siteReload").hidden = running;
+  if (!running && settings.enabled) {
+    $("siteStatus").textContent = "Reload this page to let Nightman work on it";
+    // Until the page has Nightman the switch can't show anything real, and
+    // clicking it would quietly turn the site off.
+    toggle.checked = false;
+    toggle.disabled = true;
+    $("siteReset").hidden = !(settings.siteOverrides || {})[NM.siteKey(tabUrl)];
+    return;
+  }
   $("siteStatus").textContent =
     d.reason === "app-on" ? "On" :
     d.reason === "app-off" ? `Off: the ${NM.APP_NAMES[app]} switch is off` :
@@ -129,6 +155,7 @@ $("siteToggle").addEventListener("change", (e) => {
   save(NM.toggleSitePatch(settings, tabUrl, siteModes));
 });
 $("siteAllow").addEventListener("click", allowSite);
+$("siteReload").addEventListener("click", () => { reloadTab(); window.close(); });
 $("siteReset").addEventListener("click", () => {
   const overrides = { ...(settings.siteOverrides || {}) };
   delete overrides[NM.siteKey(tabUrl)];
@@ -178,6 +205,7 @@ chrome.permissions.onRemoved.addListener(load);
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     const u = tab && tab.url ? new URL(tab.url) : null;
+    tabId = tab ? tab.id : null;
     tabUrl = u && NM.supported(u) ? u : null;
   } catch {
     tabUrl = null;

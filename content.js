@@ -11,8 +11,10 @@
 // until this script marks <html data-nm="...">.
 
 (() => {
-  if (globalThis.__nightman) return;
-  globalThis.__nightman = true;
+  // Runs once per extension instance. After the extension is reloaded or
+  // updated, chrome.runtime is a new object, so a fresh copy can take over.
+  if (globalThis.__nightman === chrome.runtime && chrome.runtime.id) return;
+  globalThis.__nightman = chrome.runtime;
 
   const url = new URL(location.href);
   if (!NM.supported(url)) return;
@@ -520,6 +522,11 @@
     }
     render();
   }
+
+  // The menu asks whether this page is running, and in which mode.
+  chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+    if (msg && msg.t === "ping") reply({ mode });
+  });
 
   refresh();
   chrome.storage.onChanged.addListener((c, area) => {

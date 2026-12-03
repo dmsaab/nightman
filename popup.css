@@ -116,6 +116,7 @@ kbd {
   color: var(--accent); font: inherit; font-size: 12px; cursor: pointer;
 }
 .link:hover { text-decoration: underline; }
+.links { display: flex; flex-wrap: wrap; column-gap: 16px; }
 .hint {
   margin: 6px 0 0; padding: 6px 8px; border-radius: 6px;
   background: var(--panel); color: var(--muted); font-size: 11px;

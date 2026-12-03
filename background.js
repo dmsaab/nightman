@@ -125,6 +125,28 @@ chrome.commands.onCommand.addListener((command) => {
   if (command === "toggle-all") toggleAll();
 });
 
+// ---- Tabs that were open before ----
+// Chrome only adds content scripts to pages loaded after they're
+// registered. Tabs already open when Nightman is installed, updated or given
+// access get the scripts added now, so they don't need a reload.
+async function injectOpenTabs() {
+  const tabs = await chrome.tabs.query({});
+  for (const tab of tabs) {
+    if (!tab.id) continue;
+    // The address can be hidden right after an update; try anyway.
+    let url = null;
+    try { url = tab.url ? new URL(tab.url) : null; } catch {}
+    if (url && !NM.supported(url)) continue;
+    const app = url && NM.googleApp(url);
+    const target = { tabId: tab.id, allFrames: !app };
+    if (app) {
+      chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["page-canvas.js"], world: "MAIN" }).catch(() => {});
+    }
+    // Fails quietly on sites Nightman isn't allowed on.
+    chrome.scripting.executeScript({ target, files: ["settings.js", "content.js"] }).catch(() => {});
+  }
+}
+
 // ---- Permissions ----
 chrome.permissions.onAdded.addListener(async ({ origins = [] }) => {
   if (origins.includes(ALL)) {
@@ -144,6 +166,7 @@ chrome.permissions.onAdded.addListener(async ({ origins = [] }) => {
     }
   }
   scheduleSync();
+  injectOpenTabs();
 });
 chrome.permissions.onRemoved.addListener(scheduleSync);
 
@@ -189,6 +212,7 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   syncBadge();
   setUninstallUrl();
   scheduleSync();
+  injectOpenTabs();
   if (reason === "install") chrome.tabs.create({ url: "welcome.html" });
 });
 chrome.runtime.onStartup.addListener(() => {

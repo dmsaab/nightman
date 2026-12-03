@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Nightman: Dark Mode for Docs, Sheets & Web",
   "short_name": "Nightman",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Dark mode for Google Docs, Sheets and the web. Photos stay true, brand colours stay right, and sites' own dark themes come first.",
   "minimum_chrome_version": "111",
   "permissions": [
