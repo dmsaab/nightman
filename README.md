@@ -6,7 +6,7 @@ Coming soon to the Chrome Web Store (in review). Until then, install it from thi
 
 - **Sites with their own dark theme get it.** Many sites (GitHub, MDN and others) ship a dark theme that only appears when your computer is in dark mode. Nightman switches it on, exactly as the site's designers made it.
 - **Other sites get a dark version.** Photos, brand-coloured buttons, colour swatches in shops and dark sections keep their colours.
-- **Docs and Sheets stay readable.** Text and highlight colours keep their hue, and photos in documents aren't inverted.
+- **Docs, Sheets and Slides stay readable.** Text and highlight colours keep their hue, and photos in documents aren't inverted.
 - **Sites that are already dark are left alone.**
 
 ## Install from this repository (developer mode)
@@ -21,7 +21,7 @@ Download this repository (green **Code** button → **Download ZIP**) and unzip 
 
 ## Use
 
-Nightman starts on Google Docs and Sheets. To use it on other websites, turn on **All websites** in its menu (or on the welcome page). Chrome then asks for permission. You can also allow it one site at a time.
+Nightman starts on Google Docs and Sheets. To use it on Google Slides and other websites, turn on **All websites** in its menu (or on the welcome page). Chrome then asks for permission. You can also allow it one site at a time.
 
 Click the Nightman icon:
 
