@@ -2,7 +2,7 @@
 
 A Chrome extension that adds dark mode to Google Docs, Sheets and Slides, and to the rest of the web. It also works in Edge and Brave.
 
-Coming soon to the Chrome Web Store (in review). Until then, install it from this repository (below).
+**[Install Nightman from the Chrome Web Store](https://chromewebstore.google.com/detail/nightman-dark-mode-for-do/oahdgnlomolohkhaneinmdkdpkfakaca)**. It also installs from there in Edge and Brave.
 
 - **Sites with their own dark theme get it.** Many sites (GitHub, MDN and others) ship a dark theme that only appears when your computer is in dark mode. Nightman switches it on, exactly as the site's designers made it.
 - **Other sites get a dark version.** Photos, brand-coloured buttons, colour swatches in shops and dark sections keep their colours.
@@ -10,6 +10,8 @@ Coming soon to the Chrome Web Store (in review). Until then, install it from thi
 - **Sites that are already dark are left alone.**
 
 ## Install from this repository (developer mode)
+
+Only needed to try changes that aren't in the store version yet. Remove the store version first, so you don't run two copies.
 
 Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it. Then:
 
